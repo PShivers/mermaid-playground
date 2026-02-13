@@ -2,7 +2,7 @@
 
 ## Exercise 1: Create "Should I Go Outside?" flowchart
 
-## Planning (do this first!):
+## Planning (do this first!)
 
 ## - Start: Check weather
 
@@ -12,7 +12,7 @@
 
 ## - If no: Go outside → Take walk → End
 
-## Your code here:
+## Your code here
 
 ```mermaid
 flowchart TD
@@ -21,7 +21,7 @@ flowchart TD
 
 ## Exercise 2: Create "Making a Sandwich" flowchart
 
-## Plan it yourself! Think about:
+## Plan it yourself! Think about
 
 ## - What's the first step?
 
@@ -57,7 +57,7 @@ NodeID[Label Text] --> NextNode[Next Label]
 {{Hexagon}}        - Hexagon
 >Flag]             - Flag
 
-### Connection Types:
+### Connection Types
 
 -->               - Solid arrow
 -->|text|         - Arrow with label
@@ -65,7 +65,7 @@ NodeID[Label Text] --> NextNode[Next Label]
 ==>               - Thick arrow
 ---               - Line (no arrow)
 
-### Common Mistakes to Avoid:
+### Common Mistakes to Avoid
 
 ❌ Start Point[Wake Up]        - Don't use spaces in node IDs
 ✅ StartPoint[Wake Up]          - Use camelCase or underscores
