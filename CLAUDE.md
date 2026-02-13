@@ -11,6 +11,7 @@ This is a learning and experimentation playground for the [Mermaid](https://gith
 ## Purpose
 
 This repo serves as a workspace for:
+
 - Learning Mermaid diagram syntax and capabilities
 - Understanding Mermaid's internal architecture and rendering pipeline
 - Prototyping diagram definitions before contributing upstream
@@ -22,7 +23,7 @@ This repo serves as a workspace for:
 
 Mermaid diagrams are defined in fenced code blocks with the `mermaid` language identifier. Each diagram starts with a type keyword:
 
-```
+```text
 flowchart TD      — Flowcharts (top-down, left-right, etc.)
 sequenceDiagram   — Sequence diagrams
 classDiagram      — Class diagrams
@@ -36,9 +37,9 @@ mindmap           — Mind maps
 
 ### Useful Links
 
-- Live Editor: https://mermaid.live/
-- Documentation: https://mermaid.js.org/
-- GitHub: https://github.com/mermaid-js/mermaid
+- Live Editor: <https://mermaid.live/>
+- Documentation: <https://mermaid.js.org/>
+- GitHub: <https://github.com/mermaid-js/mermaid>
 
 ## Guidelines
 

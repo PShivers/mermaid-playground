@@ -1,0 +1,32 @@
+---
+id: 136bcfac-6301-4545-b220-7f4a893fb89a
+---
+flowchart LR
+
+    subgraph DataProvider
+        direction TB
+        KafkaProducer([KafkaProducer])
+    end
+
+    subgraph BackendApp
+        direction TB
+        Consumer[KafkaConsumer]
+        SNS[[SNS Topic]]
+        SQS[/SQS Queue/]
+        Processor
+        Database[(Database)]
+        API
+    end
+
+    subgraph Portal
+        direction TB
+        FrontendApp
+    end
+
+    KafkaProducer -->|events| Consumer
+    Consumer -->|publishes| SNS
+    SNS -->|delivers| SQS
+    SQS -->|messages| Processor
+    Processor -->|writes| Database
+    Database <-->|reads| API
+    API -->|serves for rendering| FrontendApp
