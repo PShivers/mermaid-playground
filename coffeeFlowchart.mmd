@@ -1,0 +1,9 @@
+flowchart TD
+    Start([Wake Up]) --> Coffee{Need Coffee?}
+    Coffee -->|Yes| Beans[Get Coffee Beans]
+    Coffee -->|No| End([Start Day])
+    Beans --> Grind[Grind Beans]
+    Grind --> Brew[Brew Coffee]
+    Brew --> Pour[Pour in Mug]
+    Pour --> Drink[Drink Coffee]
+    Drink --> Happy([Ready for Day!])
