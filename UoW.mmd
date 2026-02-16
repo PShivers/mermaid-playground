@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant S as Business Service
+    participant UoW as Unit of Work
+    participant R as Repository
+    participant DC as DbContext (EF Core)
+    participant DB as Database
+
+    S->>UoW: Get Repository (e.g., UserRepository)
+    UoW->>R: Use shared DbContext
+    S->>R: Request Data (GetById)
+    R->>DC: LINQ Query
+    DC->>DB: SQL SELECT
+    DB-->>DC: Data Row
+    DC-->>S: Entity Object (Tracked)
+
+    Note over S, DC: Service modifies the Entity object
+
+    S->>UoW: CompleteAsync()
+    UoW->>DC: SaveChangesAsync()
+    DC->>DC: Detect Changes (Compare original vs current)
+    DC->>DB: SQL UPDATE (Within Transaction)
+    DB-->>DC: Success
+    DC-->>UoW: Task Finished
+    UoW-->>S: Operation Confirmed
