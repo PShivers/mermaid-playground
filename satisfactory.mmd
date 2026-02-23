@@ -1,0 +1,79 @@
+flowchart LR
+    %% External Extraction
+    subgraph RawResources ["Raw Resources"]
+        M1["Miner Mk.1<br/>(60/min)"]
+        M2["Miner Mk.1<br/>(60/min)"]
+        M3["Miner Mk.1<br/>(60/min)"]
+    end
+
+    subgraph IronFactory ["Iron Building"]
+        direction LR
+
+        subgraph Floor1 ["Floor 1: Smelting"]
+            direction TB
+            S1["Smelter 1"]
+            S2["Smelter 2"]
+            S3["Smelter 3"]
+            S4["Smelter 4"]
+            S5["Smelter 5"]
+            S6["Smelter 6"]
+        end
+
+        subgraph Floor2 ["Floor 2: Basic Parts"]
+            direction TB
+            C_R1["Rod Constructor 1-4"]
+            C_R2["Rod Constructor 5-8"]
+            C_P1["Plate Constructor 1"]
+            C_P2["Plate Constructor 2"]
+        end
+
+        subgraph Floor3 ["Floor 3: Screws"]
+            direction TB
+            C_S1["Screw Constructor 1-3"]
+            C_S2["Screw Constructor 4-5"]
+        end
+        
+        subgraph Floor4 ["Floor 4: Advanced Assembly"]
+            direction TB
+            A1["Assembler: Smart Plating"]
+            A2["Assembler: Rotor"]
+            A3["Assembler: Modular Frame"]
+            A4["Assembler: Reinforced Plate"]
+        end
+    end
+
+    %% External to Internal Routing
+    M1 --> S1 & S2
+    M2 --> S3 & S4
+    M3 --> S5 & S6
+
+    %% Smelter to Floor 2
+    S1 & S2 & S3 & S4 --> C_R1 & C_R2
+    S5 & S6 --> C_P1 & C_P2
+
+    %% Floor 2 to Floor 3
+    C_R1 --> C_S1
+    C_R2 --> C_S2
+
+    %% Final Routing to Floor 4 & Storage
+    C_R1 & C_R2 -- "Rods" --> A2 & A3
+    C_P1 & C_P2 -- "Plates" --> A4
+    C_S1 & C_S2 -- "Screws" --> A2 & A4
+    A4 -- "R. Plates" --> A1 & A3
+    
+    %% Storage & Output
+    A1 --> SE["Space Elevator"]
+    C_R1 & C_R2 -.-> SR[(Storage: Rods)]
+    C_P1 & C_P2 -.-> SP[(Storage: Plates)]
+
+    %% Styling
+    classDef factory fill:#1a1a1a,stroke:#555,color:#fff
+    classDef floor fill:#2d2d2d,stroke:#777,color:#ccc
+    classDef machine fill:#3d4852,stroke:#fff,color:#fff
+    classDef raw fill:#444,stroke:#f1c40f,color:#f1c40f
+    
+    class IronFactory factory
+    class Floor1,Floor2,Floor3,Floor4 floor
+    class M1,M2,M3 raw
+    class S1,S2,S3,S4,S5,S6,C_R1,C_R2,C_P1,C_P2,C_S1,C_S2,A1,A2,A3,A4 machine
+    style SE fill:#f1c40f,stroke:#000,color:#000,font-weight:bold
